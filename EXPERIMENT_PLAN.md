@@ -11,7 +11,7 @@
 ## Model
 
 - 基线：每个细胞类型的 PCA 条件均值位移。
-- 深度模型：scGen 条件变分自编码器，以 `cell_type` 和 `condition` 作为条件信息；模型学习 VAE 潜变量，并通过潜空间扰动向量生成预测状态。
+- 深度模型：自实现的 PyTorch 条件变分自编码器（CVAE），以 `cell_type` 和 `condition` 作为条件信息；模型学习 VAE 潜变量，并在解码时将目标处理条件设为 IFN-β，生成反事实表达状态。
 
 ## Benchmark
 
