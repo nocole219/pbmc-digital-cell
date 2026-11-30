@@ -40,6 +40,22 @@ python3 -m venv .venv
 
 完整的问题定义、数据划分、深度模型、基线及生物学解释计划见 `EXPERIMENT_PLAN.md`。CVAE 训练时完全排除 `patient_1015`，以该供体的对照细胞生成 IFN-β 预测表达；基线为训练供体内同一细胞类型的平均状态位移。结果输出到 `results/tables/cvae_benchmark.csv`。
 
+## 数字细胞原型系统
+
+新增 `src/05_digital_cell_inference.py` 将 `.h5ad` 格式的单细胞表达矩阵转换为一张逐细胞结果表。它完成以下原型输出：
+
+- 预测细胞类型：和 PBMC 参考细胞类型中心比较后得到最近类型；
+- 状态读数：IFN 响应、细胞毒性和抗原呈递基因程序分数，以及 PCA 状态坐标；
+- 潜在状态转移方向：按 IFN 响应分数给出“朝向更高或更低 IFN-β 响应状态”的方向提示。
+
+运行示例：
+
+```bash
+.venv/bin/python src/05_digital_cell_inference.py --input data/raw/kang_2018.h5ad --output results/tables/digital_cell_inference_kang.csv
+```
+
+该脚本已在 Kang PBMC 输入文件上运行。输出文件每一行对应一个细胞，包含输入细胞编号、预测类型、状态分数、状态坐标和 IFN 响应方向。当前原型只覆盖 IFN-β 响应方向；基因敲除预测需要另行使用 Perturb-seq 数据训练和验证。
+
 ## 重要说明
 
 本项目的扰动数据是 **IFN-β 细胞因子刺激**，并非 CRISPR 基因敲除。它用于验证数字细胞的“条件状态预测”能力。对基因敲除的预测会在汇报中作为可扩展方向说明，不能把刺激实验结果表述为基因敲除验证。
